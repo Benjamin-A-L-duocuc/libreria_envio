@@ -3,6 +3,7 @@ package libreria.envio.controller;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import jakarta.validation.Valid;
 import libreria.envio.model.Envio;
 import libreria.envio.service.EnvioService;
 
@@ -23,13 +25,26 @@ public class EnvioController {
 	private EnvioService envioService;
 
 	@GetMapping
-	private List<Envio> getEnvios() {
-		return envioService.getEnvios();
+	private ResponseEntity getEnvios() {
+		List<Envio> lista = envioService.getEnvios();
+
+		if (lista.isEmpty()) {
+			return ResponseEntity
+					.status(404)
+					.body("Recursos no encontrados");
+
+		}
+		return ResponseEntity.ok(lista);
 	}
 
 	@PostMapping
-	private Envio postEnvio(@RequestBody Envio envio) {
-		return envioService.postEnvio(envio);
+	public ResponseEntity<String> postEnvio(@Valid @RequestBody Envio envio) {
+		try {
+			envioService.postEnvio(envio);
+			return ResponseEntity.ok("Estado Envio agregado exitosamente");
+		} catch (Exception e) {
+			return ResponseEntity.badRequest().body("datos erroneos/incompletos" + e.getMessage());
+		}
 	}
 
 	@DeleteMapping("delete/{id}")

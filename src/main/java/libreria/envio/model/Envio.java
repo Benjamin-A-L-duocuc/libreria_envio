@@ -11,6 +11,8 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -40,9 +42,13 @@ public class Envio {
 	private TipoEnvio tipoEnvio;
 	// id sede con producto
 
+	@NotBlank(message = "direccion destino no puede estar en blanco")
+	@Size(min = 3, max = 80, message = "direccion destino debe ser entre 3 y 80 caracteres")
 	@Column(nullable = false)
 	private String direccionDestino;
 
+	@NotBlank(message = "notas no puede estar en blanco")
+	@Size(min = 3, max = 80, message = "notas debe ser entre 3 y 80 caracteres")
 	@Column(nullable = false)
 	private String notas;
 
